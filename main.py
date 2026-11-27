@@ -101,6 +101,22 @@ def dashboard_page():
     return FileResponse(BASE_DIR / "dashboard.html")
 
 
+@app.get("/{filename}.css", include_in_schema=False)
+def get_css(filename: str):
+    file_path = BASE_DIR / f"{filename}.css"
+    if file_path.is_file():
+        return FileResponse(file_path, media_type="text/css")
+    raise HTTPException(status_code=404)
+
+
+@app.get("/{filename}.js", include_in_schema=False)
+def get_js(filename: str):
+    file_path = BASE_DIR / f"{filename}.js"
+    if file_path.is_file():
+        return FileResponse(file_path, media_type="application/javascript")
+    raise HTTPException(status_code=404)
+
+
 # -----------------------------------------
 # HEALTH CHECK
 # -----------------------------------------
