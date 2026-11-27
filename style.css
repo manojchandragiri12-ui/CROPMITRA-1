@@ -132,7 +132,7 @@ nav {
             rgba(27, 67, 50, 0.85),
             rgba(27, 67, 50, 0.30)
         ),
-        url("/static/images/golden.jpg");
+        url("/golden.jpg");
 
     background-size: cover;
     background-position: center;
