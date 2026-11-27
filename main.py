@@ -21,7 +21,6 @@ from db import get_connection
 # -----------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent
-STATIC_DIR = BASE_DIR / "static"
 
 app = FastAPI(
     title="CropMitra",
@@ -29,13 +28,11 @@ app = FastAPI(
     version="2.1"
 )
 
-if STATIC_DIR.is_dir():
-    app.mount(
-        "/static",
-        StaticFiles(directory=STATIC_DIR),
-        name="static"
-    )
-
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR),
+    name="static"
+)
 
 # -----------------------------------------
 # LOAD MACHINE LEARNING MODEL
